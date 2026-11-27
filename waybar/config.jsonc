@@ -1,0 +1,70 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 6,
+    "modules-left": ["mango/workspaces", "mango/mode"],
+    "modules-center": ["clock"],
+    "modules-right": ["mango/window", "pulseaudio", "network", "custom/usb", "battery"],
+    "mango/workspaces": {
+        "format": "{name}"
+    },
+    "mango/mode": {
+        "format": "{}"
+    },
+    "mango/window": {
+        "format": "{}",
+        "max-length": 36
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a, %d %b · %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "󰂯  {volume}%",
+        "format-muted": "󰝟  Muted",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip-format": "{desc} — {volume}%"
+    },
+    "network": {
+        "interval": 5,
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤯",
+        "format-icons": [
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "tooltip-format-wifi": "Wi-Fi Signal: {signalStrength}%",
+        "tooltip-format-ethernet": "Ethernet Connected",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+    "custom/usb": {
+        "exec": "~/.config/waybar/usb-check.sh",
+        "return-type": "json",
+        "interval": 3,
+        "on-click": "~/.config/waybar/usb-check.sh open"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}   {capacity}%",
+        "format-charging": "󰂄   {capacity}%",
+        "format-plugged": "   {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    }
+}
